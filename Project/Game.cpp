@@ -2,6 +2,7 @@
 #include <stdexcept>
 #include "Game.h"
 #include <sstream>
+#include <random>
 
 std::string Clock (float timer)
 {
@@ -60,13 +61,19 @@ void Game::run()
             
 }
 
-
-Game::Game() : window(sf::VideoMode (1000, 1000), " ")
+float Game::SpeedShip()
 {
-if (!font.loadFromFile("font.ttf"))
-{
-    throw std::runtime_error("font.ttf not found");
+    std::uniform_real_distribution<float> newSpeedShip (30.f, 300.f);
+    return newSpeedShip(random);
 }
+
+Game::Game() : window(sf::VideoMode(1000, 1000), " "), ship(SpeedShip())
+{
+    
+    if (!font.loadFromFile("font.ttf"))
+    {
+        throw std::runtime_error("font.ttf not found");
+    }
 
     scoreText.setFont(font);
     scoreText.setCharacterSize(30);

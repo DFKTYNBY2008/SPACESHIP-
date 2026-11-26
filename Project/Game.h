@@ -7,6 +7,9 @@
 class Game
 {
 private:
+    float SpeedShip();
+    std::mt19937 random;
+    
     sf::RenderWindow window;
     sf::Font font;
     sf::Text scoreText;

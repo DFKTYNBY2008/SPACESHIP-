@@ -1,7 +1,7 @@
 #include <SFML/Graphics.hpp>
 #include "Ship.h"
 
-Ship::Ship()
+Ship::Ship(float speed) : speed(speed)
 {
     ship.setSize({40.f, 40.f});
     ship.setOrigin({20.f, 20.f});

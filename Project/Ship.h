@@ -5,9 +5,9 @@ class Ship
 {
 private:
     sf::RectangleShape ship;
-    float speed = 50.f;
+    float speed;
 public:
-    Ship();
+    Ship(float speed);
     void reset(sf::Vector2u windowSize);
     void move(float dt, int direction, sf::Vector2u windowSize);
     void draw(sf::RenderTarget& target) const;

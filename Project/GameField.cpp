@@ -4,14 +4,14 @@
 void GameField::spawnAsteroid()
 {
     float radius = 30.f;
-    std::uniform_real_distribution<float> newSpeed (100.f, 200.f);
-
+    std::uniform_real_distribution<float> newSpeedAsteroids (100.f, 200.f);
+    
     std::uniform_real_distribution<float> newPosition(radius, size.x - radius);
-    asteroids.emplace_back(newPosition(random), -radius, radius, newSpeed(random));
+    asteroids.emplace_back(newPosition(random), -radius, radius, newSpeedAsteroids(random));
 }
 
 GameField::GameField() : random(std::random_device{}())
-{
+{    
 }
 
 void GameField::reset(sf::Vector2u windowSize)
@@ -67,3 +67,4 @@ int GameField::getScore()
     Score = 0;
     return result;
 }
+
