@@ -3,6 +3,8 @@
 #include "Game.h"
 #include <sstream>
 #include <random>
+#include "Ship.h"
+
 
 std::string Clock (float timer)
 {
@@ -32,33 +34,82 @@ void Game::run()
             {
                 window.close();
             }
-        }
-        Timer += dt;
-        score += field.getScore();
-        field.update(dt);
 
-        int direction = 0;
-        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Left))
-        {
-            direction = -1;
+            if (event.type == sf::Event::KeyPressed)
+            {
+                if (event.key.code == sf::Keyboard::Space)
+                {
+                    pause = !pause;
+                }
+            }
         }
-        else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Right))
+        if (!pause)
         {
-            direction = 1;
-        }
-        ship.move(dt, direction, window.getSize());
-        
+            Timer += dt;
+            score += field.getScore();
+            field.update(dt);
 
+            int direction = 0;
+            if (sf::Keyboard::isKeyPressed(sf::Keyboard::Left))
+            {
+                direction = -1;
+            }
+            else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Right))
+            {
+                direction = 1;
+            }
+            ship.move(dt, direction, window.getSize());
+      
+            if (field.checkCollision(ship.getBounds()))
+            {
+                lives--;
+                field.reset(window.getSize());
+                if (lives == 0)
+                {
+                    game_over = true;
+                };
+            };
+        }
+   
         window.clear(sf::Color(10, 15, 30));
-        field.draw(window);
+        field.draw(window); 
         ship.draw(window);
+
         scoreText.setString("score: " + std::to_string(score));
         timeText.setString("time: " + Clock(Timer));
+        if (lives > 1)
+        {
+            livesText.setString("lives: " + std::to_string(lives));
+        }
+        else 
+        {
+            livesText.setString("live: " + std::to_string(lives));
+        }
         window.draw(scoreText);
         window.draw(timeText);
+        window.draw(livesText);
+
+
+        if (game_over)
+        {
+            pause = true;
+           
+        }
+        if (pause && game_over)
+        {
+            endText.setString("Game over!!!");
+            window.draw(endText);
+        }
+        if (pause && !game_over)
+        {
+            pauseText.setString("PAUSE");
+            window.draw(pauseText);
+            ship.reset(window.getSize());
+        }
         window.display();
     }
-            
+    
+    
 }
 
 float Game::SpeedShip()
@@ -85,6 +136,20 @@ Game::Game() : window(sf::VideoMode(1000, 1000), " "), ship(SpeedShip())
     timeText.setFillColor(sf::Color::White);
     timeText.setPosition(830, 10);
 
+    pauseText.setFont(font);
+    pauseText.setCharacterSize(100);
+    pauseText.setFillColor(sf::Color::White);
+    pauseText.setPosition(350, 430);
+
+    endText.setFont(font);
+    endText.setCharacterSize(100);
+    endText.setFillColor(sf::Color::White);
+    endText.setPosition(220, 410);
+
+    livesText.setFont(font);
+    livesText.setCharacterSize(30);
+    livesText.setFillColor(sf::Color::White);
+    livesText.setPosition(450, 10);
 
     field.reset(window.getSize());
     ship.reset(window.getSize());
