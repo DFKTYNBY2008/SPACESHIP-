@@ -21,6 +21,8 @@ private:
     sf::Text end_scoreText;
     sf::Text end_timeText;
     sf::Text restartText;
+    sf::Texture backgroundTexture;
+    sf::Sprite background;
 
     GameField field;
     Ship ship;

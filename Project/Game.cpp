@@ -99,8 +99,10 @@ void Game::run()
         }
 
         
-   
-
+        window.clear();
+        window.draw(background);
+        field.draw(window);
+        ship.draw(window);
 
         scoreText.setString("score: " + std::to_string(score));
         timeText.setString("time: " + Clock(Timer));
@@ -165,6 +167,10 @@ if (!font.loadFromFile("font.ttf"))
 {
     throw std::runtime_error("font.ttf not found");
 }
+
+    backgroundTexture.loadFromFile("background.jpg");
+    background.setTexture(backgroundTexture);
+    background.setScale(1000.f / backgroundTexture.getSize().x, 1000.f / backgroundTexture.getSize().y);
 
     scoreText.setFont(font);
     scoreText.setCharacterSize(40);
