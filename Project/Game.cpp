@@ -64,9 +64,19 @@ void Game::run()
                 {
                     lives++;
                 }
-                if (event.key.code == sf::Keyboard::X)
+                if (event.key.code == sf::Keyboard::X & !inMenu & !pause & !game_over)
                 {
                     game_over = true;
+                    std::ofstream file("Results.txt", std::ios::app);
+                    if(file.is_open())
+                    {
+                        file << "Score: " << score << " | Time: " << Clock(Timer) << std::endl;
+                        file.close();
+                    }
+                    else
+                    {
+                        throw std::runtime_error("Failed to open Results.txt for writing");
+                    }
                 }
             }
         }
