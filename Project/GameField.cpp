@@ -4,7 +4,7 @@
 void GameField::spawnAsteroid()
 {
     float radius = 30.f;
-    std::uniform_real_distribution<float> newSpeed (400.f, 1200.f);
+    std::uniform_real_distribution<float> newSpeed (400.f, 600.f);
 
 
     std::uniform_real_distribution<float> newPosition(radius, size.x - radius);
@@ -25,7 +25,7 @@ void GameField::reset(sf::Vector2u windowSize)
 void GameField::update(float dt)
 {
     spawnTimer += dt;
-    if (spawnTimer > 0.2f)
+    if (spawnTimer > 0.25f)
     {
         spawnTimer = 0.f;
         spawnAsteroid();

@@ -142,7 +142,11 @@ void Game::run()
             overlay.setFillColor(sf::Color(0, 0, 0, 255));
             end_scoreText.setString("score: " + std::to_string(score));
             end_timeText.setString("time: " + Clock(Timer));
-            window.draw(overlay);
+            if (event.key.code == sf::Keyboard::Escape)
+                {
+                    window.close();
+                }
+            window.draw(overlay), window.draw(inMenuText3);
             window.draw(end_scoreText); window.draw(restartText);
             window.draw(end_timeText), window.draw(endText);  
         }
@@ -212,13 +216,13 @@ if (!font.loadFromFile("font.ttf"))
     inMenuText2.setFont(font);
     inMenuText2.setCharacterSize(110);
     inMenuText2.setFillColor(sf::Color(50, 255, 50));
-    inMenuText2.setPosition(145, 750); 
+    inMenuText2.setPosition(145, 820); 
     inMenuText2.setString("Press ENTER to start");
 
     inMenuText3.setFont(font);
     inMenuText3.setCharacterSize(110);
-    inMenuText3.setFillColor(sf::Color(50, 255, 50));
-    inMenuText3.setPosition(260, 900); 
+    inMenuText3.setFillColor(sf::Color(255, 0, 100));
+    inMenuText3.setPosition(270, 970); 
     inMenuText3.setString("Press ESC to exit");
 
 
@@ -226,7 +230,7 @@ if (!font.loadFromFile("font.ttf"))
     endText.setFont(font);
     endText.setCharacterSize(180);
     endText.setFillColor(sf::Color(255, 50, 50));
-    endText.setPosition(270, 600); 
+    endText.setPosition(270, 580); 
     endText.setString("Game over!!!");        
     
     end_scoreText.setFont(font);
