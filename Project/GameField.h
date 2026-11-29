@@ -7,7 +7,7 @@
 class GameField
 {
 private:
-    sf::Vector2u size{1000, 1000};
+    sf::Vector2u size{1600, 1600};
     std::vector<Asteroids> asteroids;
     float spawnTimer = 0.f;
     std::mt19937 random;

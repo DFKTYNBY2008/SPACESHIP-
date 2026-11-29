@@ -13,7 +13,7 @@ Asteroids::Asteroids(float x, float y, float radius, float speed) : speedY(speed
 
     asteroid.setTexture(texture);
     asteroid.setOrigin(960, 960);
-    asteroid.setScale(radius * 2 / 1920, radius * 2 / 1920);
+    asteroid.setScale(radius * 2 / 1500, radius * 2 / 1500);
     asteroid.setPosition(x, y);
     
 

@@ -6,12 +6,12 @@ Ship::Ship()
     texture.loadFromFile("snowman.png");
     ship.setTexture(texture);
     ship.setOrigin(608, 640);
-    ship.setScale(0.045f, 0.045f);
+    ship.setScale(0.07f, 0.07f);
 }
 
 void Ship::reset(sf::Vector2u windowSize)
 {
-    ship.setPosition(windowSize.x / 2.f, windowSize.y - 50.f);
+    ship.setPosition(windowSize.x / 2.f, windowSize.y - 100.f);
 }
 
 void Ship::move(float dt, int direction, sf::Vector2u windowSize)

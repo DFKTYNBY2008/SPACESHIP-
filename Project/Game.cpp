@@ -158,7 +158,7 @@ void Game::restart()
     ship.reset(window.getSize());
 }
 
-Game::Game() : window(sf::VideoMode(1000, 1000), " ")
+Game::Game() : window(sf::VideoMode(1600, 1600), " ")
 {
 if (!font.loadFromFile("font.ttf"))
 {
@@ -167,70 +167,70 @@ if (!font.loadFromFile("font.ttf"))
 
     backgroundTexture.loadFromFile("background.jpg");
     background.setTexture(backgroundTexture);
-    background.setScale(1000.f / backgroundTexture.getSize().x, 1000.f / backgroundTexture.getSize().y);
+    background.setScale(1600.f / backgroundTexture.getSize().x, 1600.f / backgroundTexture.getSize().y);
 
     scoreText.setFont(font);
-    scoreText.setCharacterSize(40);
+    scoreText.setCharacterSize(64);
     scoreText.setFillColor(sf::Color::White);
-    scoreText.setPosition(10, 13);
+    scoreText.setPosition(30, 20); 
 
     livesText.setFont(font);
-    livesText.setCharacterSize(40);
+    livesText.setCharacterSize(64);
     livesText.setFillColor(sf::Color::White);
-    livesText.setPosition(400, 13);
-    
+    livesText.setPosition(700, 20);
+
     timeText.setFont(font);
-    timeText.setCharacterSize(40);
+    timeText.setCharacterSize(64);
     timeText.setFillColor(sf::Color::White);
-    timeText.setPosition(780, 13);
+    timeText.setPosition(1250, 20);
 
     pauseText.setFont(font);
-    pauseText.setCharacterSize(130);
+    pauseText.setCharacterSize(200);
     pauseText.setFillColor(sf::Color::White);
-    pauseText.setPosition(300, 380);
+    pauseText.setPosition(500, 650); 
 
 
 
     inMenuText1.setFont(font);
-    inMenuText1.setCharacterSize(140);
+    inMenuText1.setCharacterSize(220);
     inMenuText1.setFillColor(sf::Color(0, 255, 255));
-    inMenuText1.setPosition(170, 220);
+    inMenuText1.setPosition(235, 350); 
     inMenuText1.setString("SPACESHIP");
 
     inMenuText2.setFont(font);
-    inMenuText2.setCharacterSize(70);
+    inMenuText2.setCharacterSize(110);
     inMenuText2.setFillColor(sf::Color(50, 255, 50));
-    inMenuText2.setPosition(100, 450);
+    inMenuText2.setPosition(145, 750); 
     inMenuText2.setString("Press ENTER to start");
 
     inMenuText3.setFont(font);
-    inMenuText3.setCharacterSize(70);
+    inMenuText3.setCharacterSize(110);
     inMenuText3.setFillColor(sf::Color(50, 255, 50));
-    inMenuText3.setPosition(170, 540);
+    inMenuText3.setPosition(260, 900); 
     inMenuText3.setString("Press ESC to exit");
 
 
 
     endText.setFont(font);
-    endText.setCharacterSize(100);
+    endText.setCharacterSize(180);
     endText.setFillColor(sf::Color(255, 50, 50));
-    endText.setPosition(220, 370);
-    endText.setString("Game over!!!");    
+    endText.setPosition(270, 600); 
+    endText.setString("Game over!!!");        
     
     end_scoreText.setFont(font);
-    end_scoreText.setCharacterSize(40);
+    end_scoreText.setCharacterSize(80);
     end_scoreText.setFillColor(sf::Color(50, 255, 50));
-    end_scoreText.setPosition(240, 330);
+    end_scoreText.setPosition(315, 530); 
 
     end_timeText.setFont(font);
-    end_timeText.setCharacterSize(40);
+    end_timeText.setCharacterSize(80); 
     end_timeText.setFillColor(sf::Color(50, 255, 50));
-    end_timeText.setPosition(570, 330);
+    end_timeText.setPosition(870, 530); 
 
     restartText.setFont(font);
-    restartText.setCharacterSize(45);
+    restartText.setCharacterSize(100);
     restartText.setFillColor(sf::Color(255, 255, 0));
-    restartText.setPosition(220, 500);
+    restartText.setPosition(190, 860); 
     restartText.setString("Press ENTER to restart");
 
     field.reset(window.getSize());
