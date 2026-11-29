@@ -116,9 +116,6 @@ void Game::run()
             livesText.setString("live: " + std::to_string(lives));
         }
 
-        window.clear(sf::Color(10, 15, 30));
-        field.draw(window); 
-        ship.draw(window);
         window.draw(scoreText);
         window.draw(timeText);
         window.draw(livesText);
