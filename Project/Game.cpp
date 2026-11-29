@@ -33,8 +33,23 @@ void Game::run()
             {
                 window.close();
             }
-
             if (event.type == sf::Event::KeyPressed)
+            {
+                if (inMenu)
+                {
+                    if (event.key.code == sf::Keyboard::Enter)
+                    {
+                        inMenu = false;
+                    }
+
+                    if (event.key.code == sf::Keyboard::Escape)
+                    {
+                        window.close();
+                    }
+                }
+            }
+
+            if (event.type == sf::Event::KeyPressed && !inMenu)
             {
                 if (event.key.code == sf::Keyboard::Space)
                 {
@@ -42,6 +57,15 @@ void Game::run()
                 }
             }
         }
+
+        if (inMenu)
+        {
+            window.clear(sf::Color(10, 15, 30));
+            window.draw(inMenuText);
+            window.display();
+            continue;
+        }
+
         if (!pause)
         {
             Timer += dt;
@@ -69,6 +93,8 @@ void Game::run()
                 };
             };
         }
+
+        
    
         window.clear(sf::Color(10, 15, 30));
         field.draw(window); 
@@ -133,6 +159,12 @@ if (!font.loadFromFile("font.ttf"))
     pauseText.setCharacterSize(100);
     pauseText.setFillColor(sf::Color::White);
     pauseText.setPosition(350, 430);
+
+    inMenuText.setFont(font);
+    inMenuText.setCharacterSize(70);
+    inMenuText.setFillColor(sf::Color::White);
+    inMenuText.setPosition(150, 350);
+    inMenuText.setString("ASTEROIDS\n\nPress ENTER to start\nPress ESC to exit");
 
     endText.setFont(font);
     endText.setCharacterSize(100);
