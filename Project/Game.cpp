@@ -60,6 +60,14 @@ void Game::run()
                 {
                     pause = !pause;
                 }
+                if (event.key.code == sf::Keyboard::Z)
+                {
+                    lives++;
+                }
+                if (event.key.code == sf::Keyboard::X)
+                {
+                    game_over = true;
+                }
             }
         }
 
