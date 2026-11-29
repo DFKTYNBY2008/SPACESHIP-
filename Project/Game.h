@@ -16,6 +16,8 @@ private:
     sf::Text endText;
     sf::Text livesText;
     sf::Text restartText;
+    sf::Texture backgroundTexture;
+    sf::Sprite background;
 
     GameField field;
     Ship ship;

@@ -3,9 +3,10 @@
 
 Ship::Ship()
 {
-    ship.setSize({40.f, 40.f});
-    ship.setOrigin({20.f, 20.f});
-    ship.setFillColor(sf::Color(100, 180, 255));
+    texture.loadFromFile("snowman.png");
+    ship.setTexture(texture);
+    ship.setOrigin(608, 640);
+    ship.setScale(0.045f, 0.045f);
 }
 
 void Ship::reset(sf::Vector2u windowSize)
@@ -17,11 +18,13 @@ void Ship::move(float dt, int direction, sf::Vector2u windowSize)
 {
     ship.move(direction * speed * dt, 0.f);
 
-    if (ship.getPosition().x < 20.f)
-        ship.setPosition(20.f, ship.getPosition().y);
-    
-        if (ship.getPosition().x > windowSize.x - 20.f)
-        ship.setPosition(windowSize.x - 20.f, ship.getPosition().y);
+    float halfWidth = ship.getGlobalBounds().width / 2.f;
+
+    if (ship.getPosition().x < halfWidth)
+        ship.setPosition(halfWidth, ship.getPosition().y);
+
+    if (ship.getPosition().x > windowSize.x - halfWidth)
+        ship.setPosition(windowSize.x - halfWidth, ship.getPosition().y);
 }
 
 void Ship::draw(sf::RenderTarget &target) const
