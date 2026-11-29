@@ -3,6 +3,7 @@
 #include "Game.h"
 #include <sstream>
 #include "Ship.h"
+#include <fstream>
 
 
 std::string Clock (float timer)
@@ -94,6 +95,17 @@ void Game::run()
                 if (lives == 0)
                 {
                     game_over = true;
+
+                    std::ofstream file("Results.txt", std::ios::app);
+                    if(file.is_open())
+                    {
+                        file << "Score: " << score << " | Time: " << Clock(Timer) << std::endl;
+                        file.close();
+                    }
+                    else
+                    {
+                        throw std::runtime_error("Failed to open Results.txt for writing");
+                    }
                 };
             };
         }
