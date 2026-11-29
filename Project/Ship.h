@@ -4,7 +4,8 @@
 class Ship
 {
 private:
-    sf::RectangleShape ship;
+    sf::Texture texture;
+    sf::Sprite ship;
     float speed = 500.f;
 public:
     Ship();

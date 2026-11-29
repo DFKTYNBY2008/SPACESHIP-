@@ -5,7 +5,8 @@
 class Asteroids
 {
 private:
-    sf::CircleShape asteroid;
+    sf::Sprite asteroid;
+    static sf::Texture texture;
     float speedY;
     float speedX;
     std::mt19937 random;
