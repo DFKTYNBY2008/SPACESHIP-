@@ -2,6 +2,7 @@
 #include <SFML/Graphics.hpp>
 #include <SFML/Window/Event.hpp>
 #include "GameField.h"
+#include "Ship.h"
 
 class Game
 {
@@ -10,11 +11,22 @@ private:
     sf::Font font;
     sf::Text scoreText;
     sf::Text timeText;
-    GameField field;
+    sf::Text pauseText;
+    sf::Text inMenuText;
+    sf::Text endText;
+    sf::Text livesText;
+    sf::Text restartText;
 
+    GameField field;
+    Ship ship;
+
+    bool pause = false;
+    bool game_over = false;
     int score = 0;
-    float scoreTimer = 0.f; 
+    int lives = 3;
     float Timer = 0.f;
+    bool inMenu = true;
+    void restart();
     
 public:
     Game();
