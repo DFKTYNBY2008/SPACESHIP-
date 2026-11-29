@@ -6,7 +6,7 @@ class Ship
 private:
     sf::Texture texture;
     sf::Sprite ship;
-    float speed = 500.f;
+    float speed = 800.f;
 public:
     Ship();
     void reset(sf::Vector2u windowSize);

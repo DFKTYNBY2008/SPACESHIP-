@@ -4,7 +4,7 @@
 void GameField::spawnAsteroid()
 {
     float radius = 30.f;
-    std::uniform_real_distribution<float> newSpeed (200.f, 800.f);
+    std::uniform_real_distribution<float> newSpeed (400.f, 1200.f);
 
 
     std::uniform_real_distribution<float> newPosition(radius, size.x - radius);
