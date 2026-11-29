@@ -15,6 +15,7 @@ private:
     sf::Text inMenuText;
     sf::Text endText;
     sf::Text livesText;
+    sf::Text restartText;
 
     GameField field;
     Ship ship;
@@ -25,6 +26,7 @@ private:
     int lives = 3;
     float Timer = 0.f;
     bool inMenu = true;
+    void restart();
     
 public:
     Game();

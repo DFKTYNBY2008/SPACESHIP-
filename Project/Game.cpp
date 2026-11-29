@@ -47,8 +47,12 @@ void Game::run()
                         window.close();
                     }
                 }
-            }
 
+                if (game_over && event.key.code == sf::Keyboard::Enter)
+                {
+                    restart();
+                }
+            }
             if (event.type == sf::Event::KeyPressed && !inMenu)
             {
                 if (event.key.code == sf::Keyboard::Space)
@@ -124,12 +128,12 @@ void Game::run()
         {
             endText.setString("Game over!!!");
             window.draw(endText);
+            window.draw(restartText);
         }
         if (pause && !game_over)
         {
             pauseText.setString("PAUSE");
             window.draw(pauseText);
-            ship.reset(window.getSize());
         }
         window.display();
     }
@@ -137,8 +141,20 @@ void Game::run()
     
 }
 
+void Game::restart()
+{
+    lives = 3;
+    score = 0;
+    Timer = 0.f;
 
-Game::Game() : window(sf::VideoMode (1000, 1000), " ")
+    game_over = false;
+    pause = false;
+
+    field.reset(window.getSize());
+    ship.reset(window.getSize());
+}
+
+Game::Game() : window(sf::VideoMode(1000, 1000), " ")
 {
 if (!font.loadFromFile("font.ttf"))
 {
@@ -175,6 +191,12 @@ if (!font.loadFromFile("font.ttf"))
     livesText.setCharacterSize(30);
     livesText.setFillColor(sf::Color::White);
     livesText.setPosition(450, 10);
+
+    restartText.setFont(font);
+    restartText.setCharacterSize(45);
+    restartText.setFillColor(sf::Color::White);
+    restartText.setPosition(220, 540);
+    restartText.setString("Press ENTER to restart");
 
     field.reset(window.getSize());
     ship.reset(window.getSize());
