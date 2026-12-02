@@ -36,6 +36,10 @@ void Game::run()
             }
             if (event.type == sf::Event::KeyPressed)
             {
+                if (event.key.code == sf::Keyboard::Escape && game_over)
+                {
+                    window.close();
+                }
                 if (inMenu)
                 {
                     if (event.key.code == sf::Keyboard::Enter)
@@ -56,7 +60,7 @@ void Game::run()
             }
             if (event.type == sf::Event::KeyPressed && !inMenu)
             {
-                if (event.key.code == sf::Keyboard::Space)
+                if (event.key.code == sf::Keyboard::Space && !game_over)
                 {
                     pause = !pause;
                 }
@@ -64,7 +68,7 @@ void Game::run()
                 {
                     lives++;
                 }
-                if (event.key.code == sf::Keyboard::X & !inMenu & !pause & !game_over)
+                if (event.key.code == sf::Keyboard::X && !inMenu && !pause && !game_over)
                 {
                     game_over = true;
                     std::ofstream file("Results.txt", std::ios::app);
@@ -160,10 +164,7 @@ void Game::run()
             overlay.setFillColor(sf::Color(0, 0, 0, 255));
             end_scoreText.setString("score: " + std::to_string(score));
             end_timeText.setString("time: " + Clock(Timer));
-            if (event.key.code == sf::Keyboard::Escape)
-                {
-                    window.close();
-                }
+
             window.draw(overlay), window.draw(inMenuText3);
             window.draw(end_scoreText); window.draw(restartText);
             window.draw(end_timeText), window.draw(endText);  

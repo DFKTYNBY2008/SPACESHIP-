@@ -20,6 +20,7 @@ void GameField::reset(sf::Vector2u windowSize)
     asteroids.clear();
     spawnTimer = 0.f;
     size = windowSize;
+    Score = 0;
 }
 
 void GameField::update(float dt)
