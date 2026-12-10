@@ -271,7 +271,7 @@ if (!font.loadFromFile("font.ttf"))
     in_endText.setFont(font);
     in_endText.setCharacterSize(110);
     in_endText.setFillColor(sf::Color(255, 0, 100));
-    in_endText.setPosition(225, 970); 
+    in_endText.setPosition(220, 970); 
     in_endText.setString("Press SPACE to menu");
 
 
