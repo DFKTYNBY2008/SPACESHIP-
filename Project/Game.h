@@ -17,9 +17,10 @@ private:
     sf::Text inMenuText2;
     sf::Text inMenuText3;
     sf::RectangleShape overlay;
-    sf::Text endText;
+    sf::Text in_endText;
     sf::Text end_scoreText;
     sf::Text end_timeText;
+    sf::Text endText;
     sf::Text restartText;
     sf::Texture backgroundTexture;
     sf::Sprite background;

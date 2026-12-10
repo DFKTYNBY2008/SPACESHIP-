@@ -36,9 +36,9 @@ void Game::run()
             }
             if (event.type == sf::Event::KeyPressed)
             {
-                if (event.key.code == sf::Keyboard::Escape && game_over)
+                if (event.key.code == sf::Keyboard::Space && game_over)
                 {
-                    window.close();
+                    inMenu = true;
                 }
                 if (inMenu)
                 {
@@ -165,9 +165,9 @@ void Game::run()
             end_scoreText.setString("score: " + std::to_string(score));
             end_timeText.setString("time: " + Clock(Timer));
 
-            window.draw(overlay), window.draw(inMenuText3);
+            window.draw(overlay), window.draw(endText);
             window.draw(end_scoreText); window.draw(restartText);
-            window.draw(end_timeText), window.draw(endText);  
+            window.draw(end_timeText), window.draw(in_endText);  
         }
         if (pause && !game_over)
         {
@@ -229,7 +229,7 @@ if (!font.loadFromFile("font.ttf"))
     inMenuText1.setFont(font);
     inMenuText1.setCharacterSize(220);
     inMenuText1.setFillColor(sf::Color(0, 255, 255));
-    inMenuText1.setPosition(235, 350); 
+    inMenuText1.setPosition(250, 350); 
     inMenuText1.setString("SPACESHIP");
 
     inMenuText2.setFont(font);
@@ -267,6 +267,13 @@ if (!font.loadFromFile("font.ttf"))
     restartText.setFillColor(sf::Color(255, 255, 0));
     restartText.setPosition(190, 860); 
     restartText.setString("Press ENTER to restart");
+        
+    in_endText.setFont(font);
+    in_endText.setCharacterSize(110);
+    in_endText.setFillColor(sf::Color(255, 0, 100));
+    in_endText.setPosition(225, 970); 
+    in_endText.setString("Press SPACE to menu");
+
 
     field.reset(window.getSize());
     ship.reset(window.getSize());
